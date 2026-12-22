@@ -1,0 +1,29 @@
+[workspace]
+name = "numpy-sum-accuracy"
+description = "The case for an accurate sum in NumPy: prototype, test cases, benchmarks"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "osx-64", "linux-64", "linux-aarch64", "win-64"]
+
+[dependencies]
+python = "3.14.*"
+c-compiler = "*"
+cxx-compiler = "*"
+cython = ">=3.2"
+ninja = "*"
+pkgconf = "*"
+openblas = "*"
+pytest = "*"
+pytest-xdist = "*"
+mypy = "*"
+ruff = "*"
+hypothesis = "*"
+
+[tasks]
+setup = { cmd = "git submodule update --init --recursive", description = "Get the NumPy branch" }
+build = { cmd = "python prototype/branch.py build", description = "Build the NumPy branch, about a minute" }
+test = { cmd = "python prototype/branch.py test numpy._core.tests.test_precise_sum", description = "Tests of np.precise_sum" }
+test-numpy = { cmd = "python prototype/branch.py test numpy -n 8", description = "All tests of NumPy, several minutes" }
+cases = { cmd = "python prototype/branch.py run cases/run_cases.py", description = "Published test cases" }
+measure = { cmd = "python prototype/branch.py run prototype/measure.py", description = "Speed and accuracy of np.precise_sum" }
+size = { cmd = "python prototype/size.py", description = "Count the lines of the prototype" }
+python = { cmd = "python prototype/branch.py run", description = "Python with the NumPy branch" }

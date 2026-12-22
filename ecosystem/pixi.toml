@@ -1,0 +1,39 @@
+[workspace]
+name = "accurate-sum-ecosystem"
+description = "Speed and accuracy of the accurate-sum functions that other languages and libraries ship"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64"]
+
+[dependencies]
+python = "3.14.*"
+numpy = "2.5.*"
+numba = "*"
+pandas = "3.*"
+polars = "2.*"
+pyarrow = "26.*"
+python-duckdb = "2.0.1.*"
+nodejs = "26.*"
+bun = "1.4.*"
+deno = "2.9.*"
+
+[tasks]
+data = { cmd = "python make_data.py", description = "Write the test data to the cache directory" }
+bench = { cmd = "python collect.py", depends-on = ["data"], description = "Run all runtimes except Julia, about one minute" }
+
+[feature.julia.tasks]
+bench-julia = { cmd = "python collect.py --julia", depends-on = [{ task = "data", environment = "default" }], description = "Run Julia and add it to the results" }
+
+# conda-forge has Julia itself for Linux only. On macOS it has juliaup, the
+# official installer, which fetches the same Julia version.
+[feature.julia.dependencies]
+python = "3.14.*"
+numpy = "2.5.*"
+
+[feature.julia.target.linux-64.dependencies]
+julia = "1.13.4.*"
+
+[feature.julia.target.osx-arm64.dependencies]
+juliaup = "*"
+
+[environments]
+julia = { features = ["julia"], no-default-feature = true }

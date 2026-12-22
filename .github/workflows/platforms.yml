@@ -1,0 +1,55 @@
+# Build the NumPy branch on other platforms, run its tests and the published test cases,
+# and measure speed and accuracy. The tables are in the summary of each job.
+name: platforms
+
+on:
+  push:
+    branches: [main]
+    paths: [numpy, cases/**, prototype/**, pixi.*, .github/workflows/platforms.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: platforms
+  cancel-in-progress: true
+
+jobs:
+  numpy:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: GitHub Linux x86-64, runner: ubuntu-latest}
+          - {name: GitHub Linux arm64, runner: ubuntu-24.04-arm}
+          - {name: GitHub macOS arm64, runner: macos-latest}
+          - {name: GitHub macOS x86-64, runner: macos-15-intel}
+          - {name: GitHub Windows x86-64, runner: windows-latest}
+    env:
+      MACHINE: ${{ matrix.name }}
+      PYTHONUTF8: "1"
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: prefix-dev/setup-pixi@v0.11.4
+        with:
+          cache: false
+      - run: pixi run build
+      - run: pixi run test
+      - run: pixi run cases > cases.log && head -60 cases.log
+      - run: pixi run -q measure | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.runner }}
+          path: |
+            results/prototype-github-*.json
+            results/cases.json
