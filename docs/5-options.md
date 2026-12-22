@@ -2,15 +2,17 @@
 
 ## Name
 
+This is an open question for the NumPy developers. The prototype needs some name, so it uses `precise_sum`.
+
 | Name | For | Against |
 |---|---|---|
-| **`precise_sum`** (prototype) | like `Math.sumPrecise` in JavaScript; order of words like `cumulative_sum` | "precision" can also mean the dtype |
-| **`accurate_sum`** | the exact technical term: close to the true value | no precedent |
+| `precise_sum` (working name) | like `Math.sumPrecise` in JavaScript; order of words like `cumulative_sum` | "precision" can also mean the dtype |
+| `accurate_sum` | the exact technical term: close to the true value | no precedent |
 | `stable_sum` | "numerically stable" is a known term | `stable` means something else in `np.sort` |
 | `fsum` | known from Python and DuckDB | `math.fsum` promises correct rounding; `fmax` and `fmin` in NumPy ignore NaN, this function does not |
 | `compensated_sum`, `kahan_sum` | known to experts | names the algorithm. `kahan_sum` in DuckDB is not a Kahan sum any more |
 
-We prefer `precise_sum` or `accurate_sum`. If the main namespace is too full, it can live in another one.
+It can also live in another namespace, if the main one is too full.
 
 ## Signature
 

@@ -1,7 +1,8 @@
 # An accurate sum for NumPy
 
-**Proposal: one new function, `np.precise_sum`.** Same arguments as `np.sum`, almost no rounding error. `np.sum` does not
-change.
+**Proposal: one new function.** Same arguments as `np.sum`, almost no rounding error. `np.sum` does not change.
+
+The name is an open question. Here we use the working name `np.precise_sum`.
 
 ```python
 >>> a = np.ones((2**25, 2), dtype=np.float32)
@@ -65,7 +66,7 @@ np.precise_sum(a, axis=None, dtype=None, out=None,
 | Decision | Our choice | Why |
 |---|---|---|
 | Interface | New function | An option of `np.sum` fails for pandas, Dask and masked arrays, which do not know it |
-| Name | `precise_sum`, or `accurate_sum` | It names the property, not the algorithm. Not `fsum`: in NumPy the `f` in `fmax` means "ignore NaN" |
+| Name | **Open** | Candidates: `precise_sum`, `accurate_sum`, `stable_sum`, `fsum`. [For and against](docs/5-options.md#name) |
 | Signature | The same as `np.sum` | Change one word to try it |
 | Guarantee | As if computed in twice the precision | Small and fast. Always correct rounding needs much more code |
 | float16, float32 | Sum in float64, return the input type | Like `np.sum`, but correct |
