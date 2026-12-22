@@ -6,9 +6,9 @@ change.
 ```python
 >>> a = np.ones((2**25, 2), dtype=np.float32)
 >>> np.sum(a, axis=0)
-array([16777216., 16777216.], dtype=float32)      # wrong by a factor of 2
+array([16777216., 16777216.], dtype=float32)  # half of it
 >>> np.precise_sum(a, axis=0)
-array([33554432., 33554432.], dtype=float32)      # correct
+array([33554432., 33554432.], dtype=float32)  # correct
 ```
 
 A [prototype](docs/6-prototype.md) works, on a [branch of NumPy](https://github.com/cdeil/numpy/tree/precise-sum).
@@ -36,7 +36,7 @@ A [prototype](docs/6-prototype.md) works, on a [branch of NumPy](https://github.
 
 - **Small.** The complete diff has 849 lines in 20 files. `np.minmax` in NumPy 2.6 had 1,730 lines in 29 files.
 - **No new machinery.** It uses the reductions with several outputs that came with `np.minmax`.
-- **No dependency, no lookup tables, no code for single processors.** The algorithm has four lines and is from 2005.
+- **No dependency, no lookup tables, no processor-specific code.** The algorithm has four lines and is from 2005.
 - **The same bits everywhere**: macOS, iOS, Linux, Windows and in the browser. [Platforms](platforms/README.md)
 - **Well tested.** 309 new tests. All tests of NumPy pass on macOS and Linux.
 
@@ -58,7 +58,8 @@ others. All cases pass that a sum in twice the precision can solve. [Details](do
 ## Name, signature, design
 
 ```python
-np.precise_sum(a, axis=None, dtype=None, out=None, keepdims=<no value>, initial=<no value>, where=<no value>)
+np.precise_sum(a, axis=None, dtype=None, out=None,
+               keepdims=<no value>, initial=<no value>, where=<no value>)
 ```
 
 | Decision | Our choice | Why |

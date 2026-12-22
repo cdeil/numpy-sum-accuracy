@@ -15,7 +15,8 @@ We prefer `precise_sum` or `accurate_sum`. If the main namespace is too full, it
 ## Signature
 
 ```python
-np.precise_sum(a, axis=None, dtype=None, out=None, keepdims=<no value>, initial=<no value>, where=<no value>)
+np.precise_sum(a, axis=None, dtype=None, out=None,
+               keepdims=<no value>, initial=<no value>, where=<no value>)
 ```
 
 | Option | For | Against |
