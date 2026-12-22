@@ -125,6 +125,7 @@ Builds go to `~/data/numpy-sum-accuracy`. Set `NUMPY_SUM_ACCURACY_DATA` for anot
 
 ## Status
 
-A study from December 2026 to support a discussion. Nothing was submitted to NumPy. The text and the code were written by
+A study from December 2026 to support a discussion. The question to the NumPy developers is in
+[numpy#8786](https://github.com/numpy/numpy/issues/8786#issuecomment-7952376325). There is no pull request. The text and the code were written by
 Claude, an AI model, directed by the owner of this repository. License: [BSD-3-Clause](LICENSE); the test cases have the
 licenses of their sources.

@@ -66,4 +66,4 @@ runtime dispatch is needed. The number of lanes is fixed, so the result does not
 ## AI disclosure
 
 The research, the prototype and these pages were written by Claude (Anthropic), directed by the owner of this repository.
-The code is a basis for discussion. It has not been reviewed by a NumPy developer, and it was not submitted to NumPy.
+The code is a basis for discussion. It has not been reviewed by a NumPy developer, and there is no pull request.
