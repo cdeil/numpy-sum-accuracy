@@ -8,6 +8,7 @@ Build and installation go to $NUMPY_SUM_ACCURACY_DATA, by default ~/data/numpy-s
 The first build takes about a minute, later ones a few seconds.
 """
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -45,7 +46,11 @@ if __name__ == "__main__":
     if action == "build":
         build()
     elif action == "test":  # not from the source folder, which has no compiled modules
-        run(["-m", "pytest", "-q", "-p", "no:cacheprovider", "--pyargs", *arguments], cwd=DATA)
+        files = DATA / "test-files"  # all tests of NumPy write several GB, too much for some /tmp
+        try:
+            run(["-m", "pytest", "-q", "-p", "no:cacheprovider", f"--basetemp={files}", "--pyargs", *arguments], cwd=DATA)
+        finally:
+            shutil.rmtree(files, ignore_errors=True)
     elif action == "run":
         run(arguments)
     else:

@@ -206,11 +206,28 @@ def write_json(path, records, functions, environment):
     path.write_text(head[:-1] + ',\n"cases": [\n' + ",\n".join(lines) + "\n]}\n")
 
 
+def compare(new, old):
+    """np.precise_sum must return the same bits on all platforms."""
+    print(f"## Comparison with {old['environment']}\n")
+    different = []
+    for a, b in zip(new["cases"], old["cases"], strict=True):
+        for f in set(a["results"]) & set(b["results"]):
+            if a["results"][f]["value"] != b["results"][f]["value"]:
+                different.append((f, a["id"]))
+    for f in new["functions"]:
+        print(f"- `{f}`: {sum(f == g for g, _ in different)} of {len(new['cases'])} results differ")
+    print()
+    if any("precise_sum" in f for f, _ in different):
+        raise SystemExit(f"np.precise_sum differs: {different}")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--function", action="append", default=[], metavar="MODULE:NAME")
     parser.add_argument("--output", type=Path, default=ROOT / "results" / "cases.json")
+    parser.add_argument("--compare", type=Path, help="results of another platform; fail if bits differ")
     args = parser.parse_args()
+    other = json.loads(args.compare.read_text()) if args.compare else None
     functions = default_functions()
     for spec in args.function:
         module, name = spec.split(":")
@@ -241,6 +258,8 @@ def main():
         counts = [sum(r["results"][f][0] == status for r in records) for f in names]
         rows.append([status, *counts])
     print(table([f"{len(records)} cases", *names], rows))
+    if other:
+        compare(json.loads(args.output.read_text()), other)
     print("## Explicit cases that are not passed\n")
     print("An empty cell means pass.\n")
     print(failure_table(records, names))

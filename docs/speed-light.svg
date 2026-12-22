@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 294" width="760" height="294" role="img" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif" font-size="13">
+<title>Time per value of accurate sums</title>
+<desc>NumPy, np.precise_sum (prototype): 0.31 ns; Julia, Xsum.xsum: 0.77 ns; Julia, sum_kbn: 1.2 ns; Python, sum(list): 1.9 ns; Node.js, Math.sumPrecise: 2.1 ns; DuckDB, fsum: 7.4 ns; SQLite, sum: 22 ns; Python, math.fsum(ndarray): 30 ns</desc>
+<text x="0" y="17" font-size="15" font-weight="600" fill="#191919">Accurate sums: nanoseconds per value</text>
+<text x="0" y="37" fill="#666666">Shorter is better. One million float64 values, one thread, Apple M5 Pro</text>
+<line x1="252" x2="252" y1="54" y2="284" stroke="#d0d0d0"/>
+<text x="242" y="70.5" text-anchor="end" font-weight="600" fill="#191919">NumPy, np.precise_sum (prototype)</text>
+<path d="M252 58h2.4a2.4 2.4 0 0 1 2.4 2.4v11.2a2.4 2.4 0 0 1 -2.4 2.4h-2.4z" fill="#257de0"/>
+<text x="263.8" y="70.5" font-weight="600" fill="#191919">0.3</text>
+<text x="242" y="98.5" text-anchor="end" font-weight="400" fill="#191919">Julia, Xsum.xsum</text>
+<path d="M252 86h7.6a4.0 4.0 0 0 1 4.0 4.0v8.0a4.0 4.0 0 0 1 -4.0 4.0h-7.6z" fill="#b8b8b8"/>
+<text x="270.6" y="98.5" font-weight="400" fill="#191919">0.8</text>
+<text x="242" y="126.5" text-anchor="end" font-weight="400" fill="#191919">Julia, sum_kbn</text>
+<path d="M252 114h13.6a4.0 4.0 0 0 1 4.0 4.0v8.0a4.0 4.0 0 0 1 -4.0 4.0h-13.6z" fill="#b8b8b8"/>
+<text x="276.6" y="126.5" font-weight="400" fill="#191919">1.2</text>
+<text x="242" y="154.5" text-anchor="end" font-weight="400" fill="#191919">Python, sum(list)</text>
+<path d="M252 142h24.3a4.0 4.0 0 0 1 4.0 4.0v8.0a4.0 4.0 0 0 1 -4.0 4.0h-24.3z" fill="#b8b8b8"/>
+<text x="287.3" y="154.5" font-weight="400" fill="#191919">1.9</text>
+<text x="242" y="182.5" text-anchor="end" font-weight="400" fill="#191919">Node.js, Math.sumPrecise</text>
+<path d="M252 170h28.2a4.0 4.0 0 0 1 4.0 4.0v8.0a4.0 4.0 0 0 1 -4.0 4.0h-28.2z" fill="#b8b8b8"/>
+<text x="291.2" y="182.5" font-weight="400" fill="#191919">2.1</text>
+<text x="242" y="210.5" text-anchor="end" font-weight="400" fill="#191919">DuckDB, fsum</text>
+<path d="M252 198h107.7a4.0 4.0 0 0 1 4.0 4.0v8.0a4.0 4.0 0 0 1 -4.0 4.0h-107.7z" fill="#b8b8b8"/>
+<text x="370.7" y="210.5" font-weight="400" fill="#191919">7.4</text>
+<text x="242" y="238.5" text-anchor="end" font-weight="400" fill="#191919">SQLite, sum</text>
+<path d="M252 226h331.0a4.0 4.0 0 0 1 4.0 4.0v8.0a4.0 4.0 0 0 1 -4.0 4.0h-331.0z" fill="#b8b8b8"/>
+<text x="594.0" y="238.5" font-weight="400" fill="#191919">22.1</text>
+<text x="242" y="266.5" text-anchor="end" font-weight="400" fill="#191919">Python, math.fsum(ndarray)</text>
+<path d="M252 254h444.0a4.0 4.0 0 0 1 4.0 4.0v8.0a4.0 4.0 0 0 1 -4.0 4.0h-444.0z" fill="#b8b8b8"/>
+<text x="707.0" y="266.5" font-weight="400" fill="#191919">29.6</text>
+</svg>

@@ -4,7 +4,7 @@ import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
 SCRATCH = pathlib.Path(os.environ.get("STABLE_SUM_DATA", pathlib.Path.home() / "data/numpy-sum-accuracy/tasks/kernels"))
-XSUM = pathlib.Path(os.environ.get("XSUM_SRC", SCRATCH / "src/xsum"))
+XSUM = pathlib.Path(os.environ.get("XSUM_SRC", HERE.parent / "platforms/xsum"))
 CC = os.environ.get("CC", "cc")
 CFLAGS = os.environ.get("SUMS_CFLAGS", "-O3")
 MACHINE = os.environ.get("MACHINE", platform.machine())  # label in the CSV, for example "Apple M5 Pro"

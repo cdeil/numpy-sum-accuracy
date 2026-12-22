@@ -12,7 +12,7 @@
 | `math.fsum` in C | always correctly rounded | 83 / 98 | medium |
 
 These are plain C kernels without NumPy around them ([`kernels/`](../kernels/README.md)). The complete function is
-measured in the [README](../README.md#what-it-brings).
+measured in [results](7-results.md).
 
 **We propose Sum2** by [Ogita, Rump and Oishi (2005)](https://doi.org/10.1137/030601818). For each addition it computes
 the rounding error exactly with six simple operations (*TwoSum*), and it sums these errors separately. At the end it adds

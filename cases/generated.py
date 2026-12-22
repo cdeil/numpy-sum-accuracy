@@ -216,13 +216,18 @@ def explicit_cases():
 
 
 def cpython_random(count=100, seed=8601):
-    """The random test of testFsum in CPython, with a fixed seed."""
+    """The random test of testFsum in CPython, with a fixed seed.
+
+    CPython uses rng.gauss, whose last bits depend on the operating system. The sum of 12
+    uniform numbers is similar, and it is the same everywhere.
+    """
     rng = random.Random(seed)
     for i in range(count):
         values = [7, 1e100, -7, -1e100, -9e-20, 8e-20] * 10
         s = 0.0
         for _ in range(200):
-            v = rng.gauss(0, rng.random()) ** 7 - s
+            x = rng.random() * (sum(rng.random() for _ in range(12)) - 6)
+            v = x * x * x * x * x * x * x - s
             s += v
             values.append(v)
         rng.shuffle(values)

@@ -40,7 +40,7 @@ Each case has a permanent link to the line it comes from.
 
 Generated cases:
 
-- The random test of `testFsum`, with a fixed seed.
+- The random test of `testFsum`, with a fixed seed and numbers that are the same on all platforms.
 - Short lists with random bits, as in the fuzz test of `proposal-math-sum`.
 - The lists of xsum, repeated or mixed with large terms that cancel.
 - Sums with condition numbers from 1e8 to 1e32. The method is Algorithm 6.1 of

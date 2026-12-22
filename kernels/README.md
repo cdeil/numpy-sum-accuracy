@@ -12,14 +12,11 @@ compiled without `-ffast-math` and called through `ctypes`. Results of 2026-12-2
 | `semantics.py` | Empty input, inf, nan, overflow, signed zeros, subnormals |
 | `fastmath.py` | The same kernels compiled with `-ffast-math`, with and without a guard per function |
 
-The exact superaccumulators come from [xsum](https://gitlab.com/radfordneal/xsum) by Radford Neal (MIT licence), which is
-not part of this repository. Without it the scripts leave these methods out.
+The exact superaccumulators come from [xsum](https://gitlab.com/radfordneal/xsum) by Radford Neal (MIT licence), a copy is
+in [`platforms/xsum`](../platforms/xsum).
 
 ```bash
 export STABLE_SUM_DATA=~/data/numpy-sum-accuracy/tasks/kernels   # scratch: compiled libraries
-export XSUM_SRC=$STABLE_SUM_DATA/src/xsum
-git clone --depth 1 https://gitlab.com/radfordneal/xsum.git $XSUM_SRC
-
 export MACHINE="Apple M5 Pro" CC=cc BUILD="clang 21 -O3" SUMS_CFLAGS="-O3"
 run="uv run --no-project --with numpy --with numba python"
 $run bench_stable.py check                                     # pairwise == np.sum, exact == math.fsum

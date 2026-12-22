@@ -45,7 +45,8 @@ jobs:
           cache: false
       - run: pixi run build
       - run: pixi run test
-      - run: pixi run cases > cases.log && head -60 cases.log
+      # fails if a result of np.precise_sum has other bits than on the machine of results/cases.json
+      - run: pixi run cases --compare results/cases.json > cases.log || code=1; sed '/Explicit cases/,$d' cases.log; exit ${code:-0}
       - run: pixi run -q measure | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v7
         with:

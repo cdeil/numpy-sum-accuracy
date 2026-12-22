@@ -41,7 +41,8 @@ One million values, Apple M5 Pro. The error is in *ulp*, the distance between ne
 | both signs, nearly cancelling | 16,656,462 (32,523,053) | 0 | 1.9 |
 
 - **All results have an error of zero.** They are equal to the correctly rounded sum.
-- **It takes about twice the time of `np.sum`** for contiguous data, and the same time where `np.sum` is at its worst.
+- **It takes about twice the time of `np.sum`** for contiguous data, and the same time where `np.sum` is at its worst. An
+  ARM server needs three times as long. Small arrays have an overhead of 2 to 4 µs per call.
   For comparison: `np.log` of the same array takes 30 times as long as `np.sum`, `math.fsum` more than 100 times.
 - **It makes tests easy.** `np.sum(x) - np.precise_sum(x)` tells you how good `np.sum` is for your data.
 
@@ -57,9 +58,16 @@ It is small because NumPy 2.6 can do reductions with several outputs. `np.minmax
 
 - **583 test cases**, 270 of them from CPython, the JavaScript conformance suite, V8, WebKit, xsum, DuckDB, SQLite, Julia and
   NumPy issues. [Details](cases/README.md)
-- **NumPy's own test suite**: 53,477 tests pass.
-- **Comparison with JavaScript engines, Julia, DuckDB, SQLite, pandas and others**: the prototype is the fastest accurate sum
-  of all that we measured. [Details](ecosystem/README.md)
+- **Seven machines** with macOS, Linux and Windows, on ARM and x86. The error is zero in all cases on all of them.
+- **All tests of NumPy** pass on macOS and Linux.
+- **Other languages and libraries**: the prototype is the fastest accurate sum that we measured. [Details](ecosystem/README.md)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/speed-dark.svg">
+  <img src="docs/speed-light.svg" alt="Time per value of accurate sums: np.precise_sum 0.3 ns, Julia 0.8 and 1.2, Python sum 1.9, Node.js 2.1, DuckDB 7.4, SQLite 22, math.fsum 30">
+</picture>
+
+[All results](docs/7-results.md)
 
 ## What it is not
 
@@ -87,7 +95,7 @@ Builds go to `~/data/numpy-sum-accuracy`. Set `NUMPY_SUM_ACCURACY_DATA` for anot
 
 | Folder | Content |
 |---|---|
-| [`docs`](docs) | the details, six short pages |
+| [`docs`](docs) | the details, seven short pages |
 | [`numpy`](https://github.com/cdeil/numpy/tree/precise-sum) | the NumPy branch, a submodule |
 | [`prototype`](prototype) | scripts to build, test and measure it |
 | [`cases`](cases) | the test cases |

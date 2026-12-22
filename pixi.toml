@@ -10,6 +10,7 @@ c-compiler = "*"
 cxx-compiler = "*"
 cython = ">=3.2"
 ninja = "*"
+meson = "*"  # for tests of NumPy that compile extensions
 pkgconf = "*"
 openblas = "*"
 pytest = "*"
@@ -25,5 +26,6 @@ test = { cmd = "python prototype/branch.py test numpy._core.tests.test_precise_s
 test-numpy = { cmd = "python prototype/branch.py test numpy -n 8", description = "All tests of NumPy, several minutes" }
 cases = { cmd = "python prototype/branch.py run cases/run_cases.py", description = "Published test cases" }
 measure = { cmd = "python prototype/branch.py run prototype/measure.py", description = "Speed and accuracy of np.precise_sum" }
+table = { cmd = "python prototype/table.py", description = "Compare the platforms" }
 size = { cmd = "python prototype/size.py", description = "Count the lines of the prototype" }
 python = { cmd = "python prototype/branch.py run", description = "Python with the NumPy branch" }
