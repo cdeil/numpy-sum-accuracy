@@ -12,6 +12,7 @@ results/cases.json.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import importlib
 import itertools
 import json
@@ -108,6 +109,7 @@ def run(functions):
                 "kind": generated.kind_of(case.values),
                 "dtype": case.values.dtype.name,
                 "terms": case.values.size,
+                "input_hash": hashlib.sha256(case.values.tobytes()).hexdigest()[:16],
                 "condition": condition,
                 "doubled_precision": level,
                 "expected": expected,
@@ -209,13 +211,17 @@ def write_json(path, records, functions, environment):
 def compare(new, old):
     """np.precise_sum must return the same bits on all platforms."""
     print(f"## Comparison with {old['environment']}\n")
+    pairs = list(zip(new["cases"], old["cases"], strict=True))
+    same = [(a, b) for a, b in pairs if a["input_hash"] == b["input_hash"]]
+    print(f"{len(same)} cases with the same input. The other {len(pairs) - len(same)} use sin or log, "
+          "whose last bit depends on the system.\n")
     different = []
-    for a, b in zip(new["cases"], old["cases"], strict=True):
+    for a, b in same:
         for f in set(a["results"]) & set(b["results"]):
             if a["results"][f]["value"] != b["results"][f]["value"]:
                 different.append((f, a["id"]))
     for f in new["functions"]:
-        print(f"- `{f}`: {sum(f == g for g, _ in different)} of {len(new['cases'])} results differ")
+        print(f"- `{f}`: {sum(f == g for g, _ in different)} of {len(same)} results differ")
     print()
     if any("precise_sum" in f for f, _ in different):
         raise SystemExit(f"np.precise_sum differs: {different}")

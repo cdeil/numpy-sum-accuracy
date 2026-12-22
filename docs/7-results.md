@@ -1,7 +1,9 @@
 # Results
 
-All numbers are from December 22, 2026. The machines were busy with other work, so the times are the best of many short
-runs. Ratios are good to 10 or 20 %. Errors do not depend on the load.
+All numbers are from December 22, 2026.
+
+> **Timing caveat:** all machines were shared with other work, with a load of up to 45 on 18 cores. The times are the best of
+> many short runs. Trust them to about 30 %. The errors do not depend on the load.
 
 ## Accuracy: published test cases
 
@@ -65,6 +67,21 @@ What the times say:
 - Small arrays: 2 to 4 µs per call instead of 0.2 to 0.3 µs. This is Python code around the loop.
 - Very large arrays: the memory is the limit, so the difference gets smaller.
 - Windows, (1000, 1000), `axis=0`: 5 times. `np.sum` uses wider vectors there. The prototype always uses 128 bits.
+
+## In the browser and on iOS
+
+[`platforms`](../platforms/README.md) compiles the inner loop, without NumPy, for 23 combinations of platform and compiler.
+
+| | |
+|---|---|
+| Results | the same bits on macOS, the iOS simulator, Linux and WebAssembly in V8, WebKit and Firefox |
+| Time in WebAssembly with SIMD | 2 to 3 times the pairwise sum of NumPy, as on the desktop |
+| `Math.sumPrecise` in the same browsers | exact, but 8 (Chromium), 120 (WebKit) and 240 (Firefox) times slower than our loop |
+| NumPy branch in Pyodide | builds without changes, all 309 new tests pass |
+| iPhone | prepared, not measured |
+
+On x86-64 the inner loop alone takes 3 to 5 times as long as `np.sum` for small arrays in the cache. `np.sum` uses AVX2 there. A
+version for AVX2 takes half the time and gives the same bits.
 
 ## Other languages and libraries
 

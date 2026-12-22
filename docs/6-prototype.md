@@ -36,7 +36,8 @@ s = t;
 ```
 
 Along the fast axis the loop runs in 8 lanes with SIMD instructions of 128 bits. All common processors have these, so no
-runtime dispatch is needed. The number of lanes is fixed, so the result does not depend on the processor.
+runtime dispatch is needed. The number of lanes is fixed, so the result does not depend on the processor. A test on
+[23 platforms and compilers](../platforms/README.md) confirms this.
 
 ## What the user gets
 
@@ -52,7 +53,7 @@ runtime dispatch is needed. The number of lanes is fixed, so the result does not
   can be the second closest one. Example: `[1e16, 1, 1e-16]`. `math.fsum` gets this right.
 - **Extreme cancellation.** If `sum(abs(x)) / abs(sum(x))` is above about 1e16, the result can be wrong.
 - **Overflow of a partial sum.** `[1e308, 1e308, -1e308]` gives inf, as with `np.sum` and Python's `sum`.
-- **Small arrays.** The overhead is about 3 µs per call, twice that of `np.mean`. Moving the Python part to C would help.
+- **Small arrays.** The overhead is 2 to 4 µs per call, twice that of `np.mean`. Moving the Python part to C would help.
 - **No** `cumsum`, `mean`, `add.reduceat` or `nansum`. `mean` would be easy. `cumsum` needs a separate loop.
 
 ## Open questions for NumPy

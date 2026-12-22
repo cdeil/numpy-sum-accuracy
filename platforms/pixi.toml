@@ -1,0 +1,22 @@
+# WebAssembly toolchain for `run.sh wasm`. The script copies this file to the
+# data folder and installs there, so that no large files land in the checkout.
+[workspace]
+name = "numpy-sum-accuracy-platforms"
+channels = ["conda-forge"]
+platforms = ["osx-arm64", "linux-64"]
+
+[dependencies]
+
+[feature.wasm.dependencies]
+emscripten = "4.0.9.*"
+nodejs = "26.*"
+
+# The Emscripten package asks for binaryen 117, but Emscripten 4.0.9 passes
+# options that 117 does not know (it expects 123). Hence a second environment
+# with the newest binaryen, which run.sh selects with EM_BINARYEN_ROOT.
+[feature.binaryen.dependencies]
+binaryen = "121.*"
+
+[environments]
+wasm = { features = ["wasm"], no-default-feature = true }
+binaryen = { features = ["binaryen"], no-default-feature = true }
